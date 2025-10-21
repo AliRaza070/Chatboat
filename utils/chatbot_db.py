@@ -65,13 +65,12 @@ def get_or_create_user(session_token):
 
     if result:
         user_id = result[0]  # existing user
-        print('exsisiting user id',user_id,"and sesson token is",session_token)
     else:
         # create new user
         cursor.execute("INSERT INTO users (session_token) VALUES (?)", (session_token,))
         conn.commit()
         user_id = cursor.lastrowid  # new user id
-        print("new user id",user_id)
+        
 
     conn.close()
     return user_id

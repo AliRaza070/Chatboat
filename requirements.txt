@@ -1,6 +1,21 @@
-streamlit
-langchain
-langchain
-langchain-google-genai
-google-generativeai
+fastapi
+uvicorn
+jinja2
 python-dotenv
+
+# LangChain core + integrations
+langchain-core
+langchain-google-genai
+langchain-huggingface
+
+# Model backends
+google-generativeai
+huggingface-hub
+transformers
+torch
+
+# (optional) for embeddings/vector store, only if used
+chromadb
+sentence-transformers
+langchain-chroma
+langchain-community

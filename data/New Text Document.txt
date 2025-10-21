@@ -1,0 +1,40 @@
+Xer0bit - Company Information Overview
+1. Company Overview
+Xer0bit is an AI and software development company offering end-to-end machine-learning and
+custom software solutions. Their motto is 'Crafting next generation AI solutions for tomorrow's
+digital landscape.' The company operates from Lahore, Pakistan, and provides 24/7 support with a
+99% uptime rate.
+2. Key Stats
+• 90+ Projects Delivered
+• 6+ Years of Experience
+• 50+ Happy Clients
+• 99% Uptime
+• 24/7 Support
+3. Core Services
+• AI & Machine Learning (NLP, Computer Vision, OpenAI Integration)
+• Full-Stack Development (React, Next.js, Node.js)
+• SaaS & AI Solutions
+• Mobile & Cross-Platform Apps (React Native, Flutter)
+• Cloud & DevOps (AWS, Azure, GCP, CI/CD)
+• Database & Analytics (PostgreSQL, MongoDB, Redis, BI)
+4. Technology Stack
+Frontend: React, Next.js, Vue.js, Angular, TypeScript, Tailwind CSS
+Backend: Node.js, Python, .NET, Java, GraphQL, REST, Docker, Kubernetes
+AI/ML: TensorFlow, PyTorch, OpenAI Integration, NLP, Computer Vision
+Cloud: AWS, Azure, Google Cloud
+Databases: PostgreSQL, MongoDB, Redis
+5. Featured Projects
+• NeuralFlow Analytics – AI-powered BI platform (Next.js, Python, TensorFlow, PostgreSQL, AWS
+Lambda)
+• MindCare Pro – Telehealth SaaS (React, FastAPI, PyTorch, MongoDB, Azure)
+• SmartLegal Assistant – AI-driven document analysis
+• AgriSense Intelligence – Smart agriculture insights
+• RetailGenius AI – Retail data analytics
+• EduPath Adaptive – AI-based education platform
+6. Testimonials
+Client feedback highlights exceptional UX, productivity, and integration quality. Notable testimonials
+from Aqib Ch, George, Jean, Sarah Martinez, Ahmed Hassan, and Emily Rodriguez.
+7. Contact & Legal Information
+Website: https://xer0bit.com
+Available pages: About, Portfolio, Contact, Privacy Policy, Terms of Service
+Newsletter: Weekly insights with no spam guarantee.

@@ -3,7 +3,7 @@ from fastapi.responses import HTMLResponse,JSONResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from utils.message_placeholder import memory
-from chatbot_db import get_or_create_user,generate_session_token,load_chat_history
+from utils.chatbot_db import get_or_create_user,generate_session_token,load_chat_history
 
 
 
@@ -49,7 +49,6 @@ async def start_session(request:Request):
             "role": role,
             "content": msg
         })
-    print(structured_history)
     return JSONResponse({
         "session_token": session_token,
         "user_id": user_id,
@@ -65,7 +64,6 @@ async def start_session(request:Request):
 @app.post("/chat")
 async def chat(request: Request):
     data = await request.json()
-    print("/chat check point data",data)
     userInput = data.get("message")  # change from userInput → message
     session_token = data.get("token")
     user_id = get_or_create_user(session_token)
