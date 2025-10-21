@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChatBot</title>
+  <style>
+    :root {
+      --bg: #e5e7eb;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+      --accent-2: #16a34a;
+      --user: #1f2937;
+      --bot: #0b1220;
+      --border: #1f2937;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .chat-shell {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      width: min(800px, 100%);
+      height: 85vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #34d399, #22c55e);
+    }
+
+    .title { font-weight: 600; letter-spacing: 0.3px; }
+
+    .chat-log {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      display: flex;
+      flex-direction: column;
+      max-width: 75%;
+      border-radius: 12px;
+      padding: 10px 14px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: var(--bot);
+      border: 1px solid var(--border);
+    }
+
+    .user {
+      align-self: flex-end;
+      background: var(--user);
+      border: 1px solid var(--border);
+    }
+
+    .chat-input {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    textarea {
+      flex-grow: 1;
+      resize: none;
+      min-height: 48px;
+      max-height: 120px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      padding: 10px 12px;
+      outline: none;
+    }
+
+    textarea::placeholder { color: var(--muted); }
+
+    button {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #08140d;
+      box-shadow: 0 6px 18px rgba(34,197,94,0.3);
+    }
+
+    button:hover { filter: brightness(1.1); }
+
+    .hint {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <section class="chat-shell">
+    <header class="chat-header">
+      <div class="logo"></div>
+      <div class="title">ChatBot</div>
+    </header>
+
+    <main class="chat-log" id="chatLog">
+      <div class="message bot">Hi 👋 I’m ChatBot. Ask me anything to get started.</div>
+    </main>
+
+    <div class="chat-input">
+      <form id="chatForm">
+        <textarea id="userInput" name="userInput"placeholder="Type a message..." required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div class="hint">Powered by FastAPI + Gemini API</div>
+    </div>
+  </section>
+
+  <script>
+
+
+    let session_token = localStorage.getItem("session_token");
+    let user_id = localStorage.getItem("user_id");
+
+    async function startSession() {
+      const res = await fetch("http://127.0.0.1:8000/start_session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_token }), // send existing token
+      });
+
+      const data = await res.json();
+      session_token = data.session_token;
+      user_id = data.user_id;
+
+      // Save to localStorage
+      localStorage.setItem("session_token", session_token);
+      localStorage.setItem("user_id", user_id);
+
+      console.log("Session active:", session_token, user_id);
+
+      await loadChatHistory(data.chat_history);
+    }
+
+
+       async function loadChatHistory(history) {
+        if (!history || !Array.isArray(history)) return;
+        console.log(history)
+
+        const chatLog = document.getElementById("chatLog");
+        chatLog.innerHTML = ""; // clear default text
+
+        history.forEach(msg => {
+          const div = document.createElement("div");
+          div.className = "message " + (msg.role === "human" ? "user" : "bot");
+          div.textContent = msg.content;
+          chatLog.appendChild(div);
+        });
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+
+      window.onload = startSession; 
+
+
+    const chatForm = document.getElementById("chatForm");
+    const chatLog = document.getElementById("chatLog");
+    const userInput = document.getElementById("userInput");
+
+      userInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault(); // stop newline
+        chatForm.requestSubmit(); // trigger form submit
+        }
+      });
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      // Show user's message
+      const userMsg = document.createElement("div");
+      userMsg.className = "message user";
+      userMsg.textContent = text;
+      chatLog.appendChild(userMsg);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      userInput.value = "";
+
+      // Show "typing..."
+      const botMsg = document.createElement("div");
+      botMsg.className = "message bot";
+      botMsg.textContent = "Typing...";
+      chatLog.appendChild(botMsg);
+      chatLog.scrollTop = chatLog.scrollHeight;
+
+      // Send to backend
+
+      const res = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+      token: session_token,
+      user_id: user_id
+        }),
+      });
+      const data = await res.json();
+      
+      
+      botMsg.textContent = data.reply || "Error: No response.";
+      chatLog.scrollTop = chatLog.scrollHeight;
+    });
+    
+
+  </script>
+</body>
+</html>
