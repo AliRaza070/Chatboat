@@ -5,13 +5,7 @@ from fastapi.staticfiles import StaticFiles
 from utils.message_placeholder import memory
 from utils.chatbot_db import get_or_create_user,generate_session_token,load_chat_history
 
-
-
-
 app = FastAPI()
-
-
-
 
 # Template directory
 templates = Jinja2Templates(directory="templates")

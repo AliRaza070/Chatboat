@@ -6,11 +6,6 @@ import sqlite3, os
 import time
 import random
 
-
-
-
-
-
 # --- Database setup ---
 def init_db():
         conn = sqlite3.connect("chatbot.db")
